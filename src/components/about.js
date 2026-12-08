@@ -16,7 +16,7 @@ const Header = ({ data }) => (
           <div className="about-details">
             <span className="name">My Name is {data.name}.</span>
             <h2 className="sub-position">
-              I'm a Professional {data.designation}.
+              Personal Portofolio {data.designation}.
             </h2>
             <div
               dangerouslySetInnerHTML={{
@@ -30,7 +30,7 @@ const Header = ({ data }) => (
               </li>
               <li>
                 <strong>Age</strong>
-                <p>{data.age} Years</p>
+                <p>{data.age} 18 Years</p>
               </li>
               <li>
                 <strong>Location</strong>
@@ -39,7 +39,7 @@ const Header = ({ data }) => (
               <li>
                 <strong>Email</strong>
                 <p>
-                  <a href={`mailto:${data.gmail}`}>{data.gmail}</a>
+                  <a href={`mailto:${data.gmail}`}>{data.gmail} matthewazzah@gmail.com</a>
                 </p>
               </li>
             </ul>

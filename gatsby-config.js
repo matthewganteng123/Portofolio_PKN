@@ -4,13 +4,11 @@ if (process.env.ENVIRONMENT !== "production") {
   dotenv.config();
 }
 
-const { spaceId, accessToken } = process.env;
-
 module.exports = {
   siteMetadata: {
-    title: `Rohit Gupta`,
-    description: `Personal Site`,
-    author: `@rohitguptab`
+    title: `Portfolio`,
+    description: `Personal Portfolio Site`,
+    author: `@portfolio`
   },
   plugins: [
     `gatsby-plugin-react-helmet`,
@@ -22,10 +20,10 @@ module.exports = {
       }
     },
     {
-      resolve: "gatsby-source-contentful",
+      resolve: `gatsby-source-filesystem`,
       options: {
-        spaceId,
-        accessToken
+        name: `data`,
+        path: `${__dirname}/src/data`
       }
     },
     `gatsby-transformer-sharp`,
@@ -34,14 +32,14 @@ module.exports = {
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
-        name: `Rohit Gupta`,
-        short_name: `Rohit Gupta`,
+        name: `Portfolio`,
+        short_name: `Portfolio`,
         start_url: `/`,
         background_color: `#663399`,
-        theme_color: `#333`,
-        icon: `src/images/fev_icon.png` // This path is relative to the root of the site.
+        theme_color: `#333333`,
+        icon: `src/images/fev_icon.png`
       }
-    }, // To learn more, visit: https://gatsby.dev/offline // this (optional) plugin enables Progressive Web App + Offline functionality
+    },
     `gatsby-plugin-offline`
   ]
 };

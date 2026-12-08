@@ -12,16 +12,21 @@ export default class Header extends Component {
   render() {
     const { data, header } = this.props;
     const { menu } = this.state;
+    const menus = (data && Array.isArray(data.menus)) ? data.menus : [];
+    const logoUrl =
+      data && data.logo && data.logo.file ? data.logo.file.url : "";
+    const siteName = (data && data.siteName) || "Portfolio";
+
     return (
       <header className={`site-header ${menu ? "active" : ""}`}>
         <div className="container">
           <div className="header-main">
             <div className="logo">
               <Link to="/">
-                {data.logo.file.url ? (
-                  <img src={data.logo.file.url} alt="logo" />
+                {logoUrl ? (
+                  <img src={logoUrl} alt="logo" />
                 ) : (
-                  <span>{data.siteName}</span>
+                  <span>{siteName}</span>
                 )}
               </Link>
             </div>
@@ -47,16 +52,16 @@ export default class Header extends Component {
                   <li key="home">
                     <Link to="/#home">Home</Link>
                   </li>
-                  {data.menus
-                    .filter(item => item === "About")
+                  {menus
+                    .filter(item => item === "Project" || item === "About")
                     .map(t => {
                       return (
-                        <li key="About">
-                          <Link to={`/#About`}>About</Link>
+                        <li key="Project">
+                          <Link to={`/Project`}>Project</Link>
                         </li>
                       );
                     })}
-                  {data.menus
+                  {menus
                     .filter(item => item === "Service")
                     .map(t => {
                       return (
@@ -65,7 +70,7 @@ export default class Header extends Component {
                         </li>
                       );
                     })}
-                  {data.menus
+                  {menus
                     .filter(item => item === "Blogs")
                     .map(t => {
                       return (
@@ -75,7 +80,7 @@ export default class Header extends Component {
                       );
                     })}
 
-                  {data.menus
+                  {menus
                     .filter(item => item === "Work")
                     .map(t => {
                       return (
@@ -84,7 +89,7 @@ export default class Header extends Component {
                         </li>
                       );
                     })}
-                  {data.menus
+                  {menus
                     .filter(item => item === "Testimonials")
                     .map(t => {
                       return (
@@ -93,7 +98,7 @@ export default class Header extends Component {
                         </li>
                       );
                     })}
-                  {data.menus
+                  {menus
                     .filter(item => item === "Photos")
                     .map(t => {
                       return (
@@ -102,7 +107,7 @@ export default class Header extends Component {
                         </li>
                       );
                     })}
-                  {data.menus
+                  {menus
                     .filter(item => item === "Contact")
                     .map(t => {
                       return (
@@ -125,7 +130,7 @@ export default class Header extends Component {
                   <li key="home">
                     <Link to="/#home">Home</Link>
                   </li>
-                  {data.menus
+                  {menus
                     .filter(item => item === "Blogs")
                     .map(t => {
                       return (
@@ -134,7 +139,7 @@ export default class Header extends Component {
                         </li>
                       );
                     })}
-                  {data.menus
+                  {menus
                     .filter(item => item === "Photos")
                     .map(t => {
                       return (

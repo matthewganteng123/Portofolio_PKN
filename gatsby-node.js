@@ -83,18 +83,6 @@ exports.createSchemaCustomization = ({ actions }) => {
       description: String
       childMarkdownRemark: ContentfulMarkdownRemark
     }
-    type ContentfulBlogs implements Node {
-      slug: String
-      title: String
-      subtitle: String
-      createdAt: String
-      featureImage: ContentfulAsset
-      description: ContentfulBlogsDescription
-    }
-    type ContentfulBlogsDescription {
-      childMarkdownRemark: ContentfulMarkdownRemark
-      description: String
-    }
     type ContentfulTestimonials implements Node {
       name: String
       subTitle: String
@@ -184,7 +172,7 @@ exports.sourceNodes = ({ actions, createNodeId, createContentDigest }) => {
     title: "Portfolio",
     description: "Personal Portfolio Site",
     twitterHandle: "",
-    menus: ["Home", "About", "Portfolio", "Blogs"],
+    menus: ["Home", "About", "Project", "Blogs"],
     logo: emptyAsset,
     banner: emptyAsset
   });
@@ -199,7 +187,7 @@ exports.sourceNodes = ({ actions, createNodeId, createContentDigest }) => {
     instagram: "",
     linkdin: "",
     twitter: "",
-    location: "Indonesia",
+    location: "Pendidikan Kewarganegaraan",
     bannerList: [""],
     bannerImage: emptyAsset,
     photo: emptyAsset,
@@ -248,46 +236,5 @@ exports.sourceNodes = ({ actions, createNodeId, createContentDigest }) => {
     url: "https://example.com",
     shortDescription: "Deskripsi singkat proyek.",
     image: emptyAsset
-  });
-};
-
-exports.createPages = ({ graphql, actions }) => {
-  const { createPage } = actions;
-
-  return new Promise((resolve, reject) => {
-    const blogPostTemplate = path.resolve("src/templates/blog-post.js");
-    graphql(`
-      {
-        allContentfulBlogs {
-          edges {
-            node {
-              slug
-            }
-          }
-        }
-      }
-    `).then(result => {
-      if (result.errors) {
-        reject(result.errors);
-      }
-      const edges =
-        result.data &&
-        result.data.allContentfulBlogs &&
-        result.data.allContentfulBlogs.edges;
-      if (Array.isArray(edges)) {
-        edges.forEach(edge => {
-          if (edge && edge.node && edge.node.slug) {
-            createPage({
-              path: edge.node.slug,
-              component: blogPostTemplate,
-              context: {
-                slug: edge.node.slug
-              }
-            });
-          }
-        });
-      }
-      resolve();
-    });
   });
 };

@@ -6,33 +6,30 @@ import SEO from "../components/seo";
 const PROJECTS_DATA = [
   {
     id: 1,
-    title: "Aplikasi & Website Portofolio",
-    category: "Web Development",
+    category: "Laporan",
+    title: "Laporan Akhir",
     description:
-      "Pengembangan antarmuka web responsif menggunakan React dan Gatsby dengan struktur komponen modular.",
-    stack: ["React", "Gatsby", "JavaScript", "CSS"],
+      "Dokumentasi lengkap hasil observasi, wawancara, dan analisis evaluasi pelaksanaan Program Makan Bergizi Gratis (MBG) dalam perspektif Pendidikan Kewarganegaraan.",
     link: "https://github.com",
-    linkLabel: "Lihat Repository"
+    linkLabel: "Cek disini!"
   },
   {
     id: 2,
-    title: "Sistem & Manajemen Data Operasional",
-    category: "Web & Data",
+    category: "Wawancara",
+    title: "Wawancara Bersama Murid dan Orang tua",
     description:
-      "Pembaruan, validasi, dan pengelolaan data operasional serta pemeliharaan halaman web berbasis modul.",
-    stack: ["Web", "Database", "UI/UX"],
-    link: "",
-    linkLabel: ""
+      "Mewawancarai murid & orang tua terkait MBG, dan kesan apa yang mereka dapatkan setelah mengonsumsi MBG.",
+    link: "https://www.youtube.com/watch?v=sqdHzVeoq6o",
+    linkLabel: "Cek disini!"
   },
   {
     id: 3,
-    title: "Landing Page & Portal Informasi",
-    category: "Frontend",
+    category: "Presentasi",
+    title: "Presentasi Kelompok",
     description:
-      "Pembuatan halaman informasi dan registrasi dengan tata letak bersih serta navigasi yang jelas.",
-    stack: ["HTML", "CSS", "React"],
-    link: "",
-    linkLabel: ""
+      "Analisis pelaksanaan Program Makan Bergizi Gratis (MBG) ditinjau dari perspektif hak warga negara, kesejahteraan sosial, serta evaluasi langsung dari guru, siswa, dan orang tua.",
+    link: "https://www.canva.com",
+    linkLabel: "Cek disini!"
   }
 ];
 
@@ -46,7 +43,7 @@ export default class ProjectsPage extends Component {
 
   render() {
     const { selectedCategory } = this.state;
-    const categories = ["All", "Web Development", "Web & Data", "Frontend"];
+    const categories = ["All", "Laporan", "Wawancara", "Presentasi"];
     const filteredProjects =
       selectedCategory === "All"
         ? PROJECTS_DATA
@@ -60,7 +57,7 @@ export default class ProjectsPage extends Component {
             <div style={{ marginBottom: "32px" }}>
               <h1 style={{ marginBottom: "10px" }}>Projects</h1>
               <p style={{ marginBottom: "20px" }}>
-                Kumpulan proyek dan pengalaman pengembangan yang telah dikerjakan.
+                Kumpulan tugas, dokumentasi wawancara, dan presentasi Pendidikan Kewarganegaraan.
               </p>
 
               <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
@@ -92,61 +89,60 @@ export default class ProjectsPage extends Component {
               }}
             >
               {filteredProjects.map(project => (
-                <article
+                <a
                   key={project.id}
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   style={{
-                    border: "1px solid #ddd",
-                    borderRadius: "8px",
-                    padding: "20px",
-                    backgroundColor: "#fff"
+                    textDecoration: "none",
+                    color: "inherit",
+                    display: "block"
                   }}
                 >
-                  <small style={{ opacity: 0.7 }}>{project.category}</small>
-                  <h2 style={{ margin: "8px 0 10px", fontSize: "1.25rem" }}>
-                    {project.title}
-                  </h2>
-                  <p style={{ marginBottom: "14px", lineHeight: 1.6 }}>
-                    {project.description}
-                  </p>
-
-                  <div
+                  <article
                     style={{
-                      display: "flex",
-                      gap: "8px",
-                      flexWrap: "wrap",
-                      marginBottom: "16px"
+                      border: "1px solid #ddd",
+                      borderRadius: "8px",
+                      padding: "20px",
+                      backgroundColor: "#fff",
+                      height: "100%",
+                      cursor: "pointer"
                     }}
                   >
-                    {project.stack.map(tech => (
-                      <span
-                        key={tech}
-                        style={{
-                          fontSize: "0.8rem",
-                          padding: "4px 10px",
-                          backgroundColor: "#f2f2f2",
-                          borderRadius: "4px"
-                        }}
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  {project.link ? (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <small
+                      style={{
+                        display: "block",
+                        marginBottom: "6px",
+                        opacity: 0.7
+                      }}
                     >
-                      {project.linkLabel || "Lihat Proyek"}
-                    </a>
-                  ) : null}
-                </article>
+                      {project.category}
+                    </small>
+                    <h2
+                      style={{
+                        display: "block",
+                        clear: "both",
+                        margin: "0 0 10px",
+                        fontSize: "1.25rem"
+                      }}
+                    >
+                      {project.title}
+                    </h2>
+                    <p style={{ marginBottom: "16px", lineHeight: 1.6 }}>
+                      {project.description}
+                    </p>
+
+                    <span style={{ textDecoration: "underline", fontWeight: 600 }}>
+                      {project.linkLabel || "Cek disini!"} →
+                    </span>
+                  </article>
+                </a>
               ))}
             </div>
 
             <div style={{ marginTop: "36px" }}>
-              <Link to="/">← Kembali ke Beranda</Link>
+              <Link to="/resume-1">← Ke Resume 1</Link>
             </div>
           </div>
         </section>

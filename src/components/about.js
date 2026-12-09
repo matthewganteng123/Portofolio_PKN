@@ -2,7 +2,43 @@ import React from "react";
 import Img from "gatsby-image";
 
 const Header = ({ data }) => (
-  <div className="about section" id="About">
+  <div className="about section pkn-about" id="About">
+    <style>{`
+      @media (max-width: 767px) {
+        .pkn-about {
+          padding-top: 10px !important;
+          padding-bottom: 16px !important;
+        }
+
+        .pkn-about .left.col-md-5 {
+          margin-bottom: 8px !important;
+        }
+
+        .pkn-about .gatsby-image-wrapper {
+          max-height: 10px !important;
+          overflow: hidden;
+        }
+
+        .pkn-about .gatsby-image-wrapper img {
+          object-fit: cover !important;
+          object-position: 50% 20% !important;
+        }
+
+        .pkn-about .about-details {
+          margin-top: 0 !important;
+        }
+
+        .pkn-about .sub-position {
+          font-size: 20px;
+          line-height: 1.3;
+        }
+
+        .pkn-about .details li {
+          margin-bottom: 8px;
+          word-break: break-word;
+        }
+      }
+    `}</style>
     <div className="container">
       <div className="about-main row">
         <div className="left col-md-5 col-lg-4 mb-3">
@@ -47,7 +83,7 @@ const Header = ({ data }) => (
               <ul style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                 <li>
                   <a
-                    href={data.instagram}
+                    href={data.instagram || "https://www.instagram.com/matthew_azahh/"}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Instagram"
@@ -97,7 +133,7 @@ const Header = ({ data }) => (
                 </li>
                 <li>
                   <a
-                    href={data.github || "https://www.tiktok.com/@matthew_60fps"}
+                    href={data.github || "https://github.com/matthewganteng123"}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="GitHub"

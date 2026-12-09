@@ -5,8 +5,8 @@ const MODULE_ITEMS = [
   { id: "resume-1", label: "Resume 1", to: "/resume-1" },
   { id: "resume-2", label: "Resume 2", to: "/resume-2" },
   { id: "resume-3", label: "Resume 3", to: "/resume-3" },
-  { id: "resume-3", label: "Resume 4", to: "/resume-4" },
-  { id: "resume-3", label: "Resume 5", to: "/resume-5" }
+  { id: "resume-4", label: "Resume 4", to: "/resume-4" },
+  { id: "resume-5", label: "Resume 5", to: "/resume-5" }
 ];
 
 export default class Header extends Component {
@@ -34,63 +34,28 @@ export default class Header extends Component {
     };
 
     const renderModuleDropdown = () => (
-      <li
-        key="Module"
-        style={{
-          position: "relative",
-          display: "inline-block"
-        }}
-      >
+      <li key="Module" className="pkn-module-item">
         <button
           type="button"
+          className="pkn-module-btn"
           onClick={e => {
             e.preventDefault();
             e.stopPropagation();
-            this.setState({ moduleOpen: !moduleOpen });
-          }}
-          style={{
-            background: "transparent",
-            border: "none",
-            padding: 0,
-            font: "inherit",
-            color: "inherit",
-            cursor: "pointer"
+            this.setState(prev => ({ moduleOpen: !prev.moduleOpen }));
           }}
         >
-          Module ▾
+          <span>Module</span>
+          <span>{moduleOpen ? "▴" : "▾"}</span>
         </button>
 
         {moduleOpen && (
-          <div
-            style={{
-              position: "absolute",
-              top: "100%",
-              left: 0,
-              minWidth: "180px",
-              backgroundColor: "#ffffff",
-              border: "1px solid #dddddd",
-              borderRadius: "6px",
-              padding: "8px 12px",
-              marginTop: "8px",
-              boxShadow: "0 8px 20px rgba(0, 0, 0, 0.12)",
-              zIndex: 9999,
-              display: "flex",
-              flexDirection: "column",
-              gap: "8px"
-            }}
-          >
+          <div className="pkn-module-list">
             {MODULE_ITEMS.map(item => (
               <Link
                 key={item.id}
                 to={item.to}
                 onClick={closeAllMenus}
-                style={{
-                  display: "block",
-                  padding: "4px 6px",
-                  color: "#222222",
-                  textDecoration: "none",
-                  whiteSpace: "nowrap"
-                }}
+                className="pkn-module-link"
               >
                 {item.label}
               </Link>
@@ -105,7 +70,137 @@ export default class Header extends Component {
     const hasBlogsMenu = menus.includes("Blogs") || menus.length === 0;
 
     return (
-      <header className={`site-header ${menu ? "active" : ""}`}>
+      <header className={`site-header pkn-header ${menu ? "active" : ""}`}>
+        <style>{`
+          @keyframes pknFadeIn {
+            from {
+              opacity: 0;
+              transform: translateY(-6px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+
+          .pkn-header .pkn-module-item {
+            position: relative;
+          }
+
+          .pkn-header .pkn-module-btn {
+            background: transparent;
+            border: 0;
+            padding: 0;
+            font: inherit;
+            color: inherit;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+          }
+
+          .pkn-header .pkn-module-list {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 175px;
+            margin-top: 8px;
+            padding: 8px;
+            background-color: #ffffff !important;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+            z-index: 9999;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 4px;
+            animation: pknFadeIn 0.18s ease forwards;
+          }
+
+          .pkn-header .pkn-module-list a.pkn-module-link {
+            display: block !important;
+            padding: 8px 12px !important;
+            color: #111827 !important;
+            background-color: transparent !important;
+            text-decoration: none !important;
+            font-size: 14px !important;
+            border-radius: 6px;
+            white-space: nowrap;
+          }
+
+          .pkn-header .pkn-module-list a.pkn-module-link:hover {
+            background-color: #f3f4f6 !important;
+            color: #000000 !important;
+          }
+
+          @media (max-width: 767px) {
+            .pkn-header .menu {
+              display: none;
+            }
+
+            .pkn-header.active .menu {
+              display: block;
+              position: fixed;
+              top: 56px;
+              left: 0;
+              right: 0;
+              background: #141416;
+              padding: 12px 18px 16px;
+              border-top: 1px solid rgba(255, 255, 255, 0.08);
+              box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+              z-index: 9998;
+              animation: pknFadeIn 0.22s ease forwards;
+            }
+
+            .pkn-header.active .menu ul {
+              display: flex;
+              flex-direction: column;
+              margin: 0;
+              padding: 0;
+              list-style: none;
+            }
+
+            .pkn-header.active .menu ul li {
+              padding: 8px 0;
+              border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            }
+
+            .pkn-header.active .menu ul li:last-child {
+              border-bottom: 0;
+            }
+
+            .pkn-header.active .menu ul li a,
+            .pkn-header.active .pkn-module-btn {
+              color: #ffffff;
+              text-decoration: none;
+              font-size: 14px;
+              width: 100%;
+              justify-content: space-between;
+            }
+
+            .pkn-header.active .pkn-module-list {
+              position: static !important;
+              margin-top: 8px;
+              padding: 6px 10px !important;
+              background-color: rgba(255, 255, 255, 0.08) !important;
+              border: 0;
+              box-shadow: none;
+              animation: pknFadeIn 0.18s ease forwards;
+            }
+
+            .pkn-header.active .pkn-module-list a.pkn-module-link {
+              color: #f9fafb !important;
+              padding: 7px 8px !important;
+              font-size: 13px !important;
+            }
+
+            .pkn-header.active .pkn-module-list a.pkn-module-link:hover {
+              background-color: rgba(255, 255, 255, 0.12) !important;
+              color: #ffffff !important;
+            }
+          }
+        `}</style>
+
         <div className="container">
           <div className="header-main">
             <div className="logo">
@@ -120,9 +215,10 @@ export default class Header extends Component {
             <div
               className="responsive-menu"
               onClick={() => {
-                this.setState({
-                  menu: !menu
-                });
+                this.setState(prevState => ({
+                  menu: !prevState.menu,
+                  moduleOpen: prevState.menu ? false : prevState.moduleOpen
+                }));
               }}
             >
               <span></span>

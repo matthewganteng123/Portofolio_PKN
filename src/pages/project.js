@@ -10,7 +10,7 @@ const PROJECTS_DATA = [
     title: "Laporan Akhir",
     description:
       "Dokumentasi lengkap hasil observasi, wawancara, dan analisis evaluasi pelaksanaan Program Makan Bergizi Gratis (MBG) dalam perspektif Pendidikan Kewarganegaraan.",
-    link: "https://github.com",
+    link: "/laporan",
     linkLabel: "Cek disini!"
   },
   {
@@ -19,7 +19,7 @@ const PROJECTS_DATA = [
     title: "Wawancara Bersama Murid dan Orang tua",
     description:
       "Mewawancarai murid & orang tua terkait MBG, dan kesan apa yang mereka dapatkan setelah mengonsumsi MBG.",
-    link: "https://www.youtube.com/watch?v=sqdHzVeoq6o",
+    link: "https://youtu.be/Pim1BUpA53E",
     linkLabel: "Cek disini!"
   },
   {
